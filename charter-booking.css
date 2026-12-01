@@ -16,3 +16,8 @@
 @keyframes cbkShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .cbk-loading i { animation: none; } }
 @media (max-width: 900px) { .cbk-widget { margin: 0 -6px; min-height: 560px; } }
+/* Book now / Just get a quote choice inside the Charter tab */
+.cbk-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 14px; }
+.cbk-mode-btn { font: 600 14px 'Inter', sans-serif; padding: 11px 10px; border-radius: 10px; border: 1.5px solid #E2E2DF; background: #fff; color: #3A3A3A; cursor: pointer; }
+.cbk-mode-btn.is-active { border-color: #C41E1E; color: #C41E1E; background: rgba(196,30,30,0.05); }
+.cbk-mode-btn:focus-visible { outline: 2px solid #C41E1E; outline-offset: 2px; }
