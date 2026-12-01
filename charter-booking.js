@@ -66,7 +66,28 @@
     load(b, 'quickres');
   }
 
-  window.clsCharterBooking = { open: open };
+  // Book now / Just get a quote choice inside the Charter tab.
+  function setMode(mode) {
+    var root = document.getElementById('charterBooking');
+    if (!root) return;
+    var btns = root.querySelectorAll('[data-cbk-mode]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-cbk-mode') === mode;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panes = root.querySelectorAll('[data-cbk-pane]');
+    for (var j = 0; j < panes.length; j++) panes[j].hidden = panes[j].getAttribute('data-cbk-pane') !== mode;
+    if (mode === 'book') open(true);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-cbk-mode], [data-cbk-mode-link]');
+    if (!t) return;
+    e.preventDefault();
+    setMode(t.getAttribute('data-cbk-mode') || t.getAttribute('data-cbk-mode-link'));
+  });
+
+  window.clsCharterBooking = { open: open, setMode: setMode };
 
   function init() {
     var b = box();
