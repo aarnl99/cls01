@@ -74,8 +74,9 @@
     var reopen = false;
     try { reopen = sessionStorage.getItem(FLAG) === '1'; sessionStorage.removeItem(FLAG); } catch (e) {}
     if (returning || reopen) {
-      if (typeof window.switchQuoteTab === 'function') window.switchQuoteTab('charter', true);
+      // Load first, so opening the tab does not start a fresh step 1.
       load(b, returning ? 'website' : 'quickres');
+      if (typeof window.switchQuoteTab === 'function') window.switchQuoteTab('charter');
       var q = document.getElementById('quote');
       if (q) setTimeout(function () { q.scrollIntoView({ block: 'start' }); }, 50);
       return;
