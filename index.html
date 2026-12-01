@@ -1131,6 +1131,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script src="/analytics.js"></script>
+<link rel="stylesheet" href="/charter-booking.css?v=1">
+<link rel="preconnect" href="https://book.mylimobiz.com">
 </head>
 <body>
 
@@ -1820,48 +1822,14 @@
         <p class="cls-form-status" role="status" style="display:none;"></p>
         <p class="quote-note">Have a quick question? <a href="/contact">Contact us</a>.</p>
       </form>
-      <form id="formCharter" class="cta-form" name="charter-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return clsSendForm(event);" style="display:none;">
-        <input type="hidden" name="form_label" value="Charter quote">
-        <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
-        <div class="form-row">
-          <input type="text" name="name" placeholder="Your name" required>
-          <input type="tel" name="phone" placeholder="Phone number">
+      <div id="charterBooking" class="cbk" style="display:none;">
+        <p class="cbk-tip">Book your charter online in a few steps. Pick <strong>Charter</strong> as the service type.</p>
+        <div class="cbk-widget" data-cbk-widget>
+          <div class="cbk-loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <noscript><a class="cbk-fallback" href="https://book.mylimobiz.com/v4/malimo">Open online booking</a></noscript>
         </div>
-        <input type="email" name="email" placeholder="Email address" required>
-        <select name="occasion">
-          <option value="" disabled selected>What is the occasion?</option>
-          <option>Wedding or Celebration</option>
-          <option>Wine Country Tour</option>
-          <option>Concert or Sporting Event</option>
-          <option>Airport Transfer</option>
-          <option>Corporate Retreat or Offsite</option>
-          <option>Conference or Convention</option>
-          <option>Birthday or Party</option>
-          <option>Something else</option>
-        </select>
-        <div class="form-row">
-          <input type="date" name="event_date" placeholder="Event date" aria-label="Event date" title="Event date">
-          <input type="text" name="group_size" placeholder="How many people?">
-        </div>
-        <div class="form-row">
-          <input type="text" name="pickup" placeholder="Pickup location">
-          <input type="text" name="dropoff" placeholder="Drop-off location">
-        </div>
-        <select name="vehicle">
-          <option value="" disabled selected>Vehicle, if you know (optional)</option>
-          <option>Not sure, recommend one</option>
-          <option>Executive Sprinter (10 to 14)</option>
-          <option>Limo Bus (up to 26)</option>
-          <option>Mini Coach (up to 37)</option>
-          <option>Motorcoach (40 to 57)</option>
-          <option>ADA Coach</option>
-          <option>Sedan, SUV or Limo</option>
-        </select>
-        <textarea name="notes" placeholder="Round trip? Multiple stops? Special requests or timing?"></textarea>
-        <button type="submit" class="btn-white-lg">Send My Request</button>
-        <p class="cls-form-status" role="status" style="display:none;"></p>
-        <p class="quote-note">Have a quick question? <a href="/contact">Contact us</a>.</p>
-      </form>
+        <p class="quote-note">Big event or not sure what you need? <a href="/charter-quote">Get a custom quote</a>.</p>
+      </div>
     </div>
 </section>
 
@@ -1951,15 +1919,17 @@
   function switchQuoteTab(tab) {
     var isShuttle = tab === 'shuttle';
     document.getElementById('formShuttle').style.display = isShuttle ? '' : 'none';
-    document.getElementById('formCharter').style.display = isShuttle ? 'none' : '';
+    document.getElementById('charterBooking').style.display = isShuttle ? 'none' : '';
     document.getElementById('tabShuttle').classList.toggle('is-active', isShuttle);
     document.getElementById('tabCharter').classList.toggle('is-active', !isShuttle);
     document.getElementById('tabShuttle').setAttribute('aria-selected', isShuttle);
     document.getElementById('tabCharter').setAttribute('aria-selected', !isShuttle);
+    if (!isShuttle && window.clsCharterBooking) window.clsCharterBooking.open(true);
   }
 
 </script>
 <script src="/contact.js"></script>
+<script src="/charter-booking.js?v=1"></script>
 <script>
 (function () {
   var btn = document.getElementById('navHamburger');

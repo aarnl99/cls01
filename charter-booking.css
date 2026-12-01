@@ -1,0 +1,18 @@
+/* Limo Anywhere charter booking widget, shown in the quote card's Charter / One-Off tab */
+.cbk-tip { margin: 0 0 10px; padding: 10px 14px; background: #F6F6F4; border-radius: 10px; font-size: 14px; color: #3A3A3A; line-height: 1.45; }
+.cbk-tip strong { color: #141414; }
+.cbk-widget { position: relative; min-height: 480px; margin: 0 -8px; }
+.cbk-widget iframe { display: block; width: 100%; border: 0; position: relative; z-index: 1; }
+.cbk-loading { position: absolute; inset: 8px 8px auto; display: grid; gap: 14px; }
+.cbk-loading i { display: block; height: 46px; border-radius: 10px; background: linear-gradient(90deg, #F3F3F1 25%, #E8E8E6 50%, #F3F3F1 75%); background-size: 200% 100%; animation: cbkShimmer 1.4s infinite linear; }
+.cbk-loading i:last-child { height: 50px; background: rgba(196,30,30,0.16); }
+.cbk-widget.is-loaded { min-height: 0; }
+.cbk-widget.is-loaded .cbk-loading { display: none; }
+.cbk-start { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; align-content: center; gap: 10px; text-align: center; background: rgba(255,255,255,0.8); padding: 24px; }
+.cbk-start button { font: 700 15px 'Inter', sans-serif; color: #fff; background: #C41E1E; border: 0; border-radius: 10px; padding: 15px 28px; cursor: pointer; }
+.cbk-start button:hover { background: #A01818; }
+.cbk-start p { font-size: 13px; color: #555; margin: 0; }
+.cbk-fallback { display: inline-block; padding: 16px 8px; color: #C41E1E; font-weight: 700; }
+@keyframes cbkShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .cbk-loading i { animation: none; } }
+@media (max-width: 900px) { .cbk-widget { margin: 0 -6px; min-height: 560px; } }
