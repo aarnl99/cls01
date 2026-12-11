@@ -58,16 +58,22 @@
     b.appendChild(wrap);
   }
 
-  // Called when the Charter / One-Off tab is shown.
+  function bookShown() {
+    var p = document.querySelector('[data-cbk-pane="book"]');
+    return !!p && !p.hidden;
+  }
+
+  // Called when the Charter / One-Off tab is shown. "Get a quote" is the default view,
+  // so the booking widget only loads once the visitor picks "Book now".
   function open(fromTap) {
     var b = box();
-    if (!b) return;
+    if (!b || !bookShown()) return;
     if (safariFirst && !fromTap) { addTapButton(b); return; }
     load(b, 'quickres');
   }
 
-  // Book now / Just get a quote choice inside the Charter tab.
-  function setMode(mode) {
+  // Get a quote / Book now choice inside the Charter tab.
+  function showMode(mode) {
     var root = document.getElementById('charterBooking');
     if (!root) return;
     var btns = root.querySelectorAll('[data-cbk-mode]');
@@ -78,6 +84,9 @@
     }
     var panes = root.querySelectorAll('[data-cbk-pane]');
     for (var j = 0; j < panes.length; j++) panes[j].hidden = panes[j].getAttribute('data-cbk-pane') !== mode;
+  }
+  function setMode(mode) {
+    showMode(mode);
     if (mode === 'book') open(true);
   }
   document.addEventListener('click', function (e) {
@@ -97,6 +106,7 @@
     if (returning || reopen) {
       // Load first, so opening the tab does not start a fresh step 1.
       load(b, returning ? 'website' : 'quickres');
+      showMode('book');
       if (typeof window.switchQuoteTab === 'function') window.switchQuoteTab('charter');
       var q = document.getElementById('quote');
       if (q) setTimeout(function () { q.scrollIntoView({ block: 'start' }); }, 50);

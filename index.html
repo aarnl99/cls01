@@ -2080,17 +2080,17 @@
       </form>
       <div id="charterBooking" class="cbk" style="display:none;">
         <div class="cbk-mode" role="tablist" aria-label="Book or get a quote">
-          <button type="button" role="tab" class="cbk-mode-btn is-active" data-cbk-mode="book" aria-selected="true">Book now</button>
-          <button type="button" role="tab" class="cbk-mode-btn" data-cbk-mode="quote" aria-selected="false">Just get a quote</button>
+          <button type="button" role="tab" class="cbk-mode-btn is-active" data-cbk-mode="quote" aria-selected="true">Get a quote</button>
+          <button type="button" role="tab" class="cbk-mode-btn" data-cbk-mode="book" aria-selected="false">Book now</button>
         </div>
-        <div class="cbk-pane" data-cbk-pane="book">
+        <div class="cbk-pane" data-cbk-pane="book" hidden>
           <div class="cbk-widget" data-cbk-widget>
             <div class="cbk-loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             <noscript><a class="cbk-fallback" href="https://book.mylimobiz.com/v4/malimo">Open online booking</a></noscript>
           </div>
-          <p class="quote-note">Not ready to book? <a href="#" data-cbk-mode-link="quote">Get a quote instead</a>.</p>
+          <p class="quote-note">Large group, more than one vehicle, or several pickups? Online booking takes one vehicle per trip, so <a href="#" data-cbk-mode-link="quote">get a quote instead</a> and we will plan it with you.</p>
         </div>
-        <div class="cbk-pane" data-cbk-pane="quote" hidden>
+        <div class="cbk-pane" data-cbk-pane="quote">
         <form id="formCharterQuote" class="cta-form" name="charter-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return clsSendForm(event);">
           <input type="hidden" name="form_label" value="Charter quote">
           <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
@@ -2234,7 +2234,7 @@
 
 </script>
 <script src="/contact.js"></script>
-<script src="/charter-booking.js?v=3"></script>
+<script src="/charter-booking.js?v=4"></script>
 <script>
 (function () {
   var btn = document.getElementById('navHamburger');
