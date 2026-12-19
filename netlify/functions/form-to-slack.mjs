@@ -23,6 +23,38 @@ const LABELS = {
 
 const SKIP = new Set(['form-name', 'form_label', 'bot-field', 'ip', 'user_agent', 'referrer', 'subject']);
 
+// Spam guard. Same word list as contact.js on the site. An entry that matches is still kept in
+// Netlify (Forms tab) but is not posted to Slack, so bots that skip the page cannot reach the team.
+const SPAM_PATTERNS = [
+  /\bmca\b/i,
+  /merchant\s+cash/i,
+  /cash\s+advance/i,
+  /\bbuy\s?-?outs?\b/i,
+  /business\s+(loans?|funding|financing|credit)/i,
+  /working\s+capital/i,
+  /\b(funding|financing|loan)\s+(offers?|options?|approvals?|approved)\b/i,
+  /pre-?approved/i,
+  /line\s+of\s+credit/i,
+  /\bfactoring\b/i,
+  /\bbacklinks?\b/i,
+  /\bseo\s+(services|agency|audit|package)/i,
+];
+const TEXT_FIELDS = ['name', 'first_name', 'last_name', 'role', 'company', 'agency', 'notes', 'message', 'about',
+  'office_location', 'occasion', 'pickup', 'dropoff'];
+
+function spamReason(data, formName) {
+  for (const key of TEXT_FIELDS) {
+    const v = data[key];
+    if (v == null || v === '') continue;
+    if (SPAM_PATTERNS.some((re) => re.test(String(v)))) return `spam words in ${key}`;
+  }
+  if (data['bot-field']) return 'honeypot filled';
+  // The corporate quote form requires "What do you need?". Entries without it did not come
+  // through the page's form (every MCA pitch so far left it empty).
+  if (formName === 'corporate-quote' && !String(data.need || '').trim()) return 'corporate quote with no need picked';
+  return '';
+}
+
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function buildMessage(data, formName) {
@@ -53,6 +85,11 @@ export default {
     }
     const data = event?.data || {};
     const formName = data['form-name'] || event?.form?.name || event?.formName || '';
+    const reason = spamReason(data, formName);
+    if (reason) {
+      console.log('Not posting to Slack, looks like spam:', reason, formName, data.company || data.email || '');
+      return;
+    }
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
