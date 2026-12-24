@@ -311,7 +311,7 @@ def footer():
   <div class="footer-top">
     <div class="footer-brand">
       <strong>CLS Global Transportation</strong>
-      <p>The Bay Area's transportation partner for corporate shuttles, campus transit, and events since 2011. Serving San Francisco, the Peninsula, South Bay, and East Bay.</p>
+      <p>The Bay Area's transportation partner for corporate shuttles, campus transit, and events. Serving San Francisco, the Peninsula, South Bay, and East Bay.</p>
       <div class="footer-contact">
         <a href="tel:6504608778"><strong>650.460.8778</strong></a><span style="color:inherit"> Call or Text</span>
         <a href="/contact">Contact us</a>
@@ -345,11 +345,12 @@ def footer():
       <a href="/fleet.html">Fleet</a>
       <a href="/careers.html">Careers</a>
       <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>CLS Global Transportation Inc. All rights reserved.</span>
-    <span>Bay Area's Transportation Partner Since 2011</span>
+    <span>CLS Global Transportation Inc. &middot; Main office: Union City, CA &middot; San Jose office: 1900 Camden Ave, Suite 206, San Jose, CA 95124. All rights reserved.</span>
+    <span>Bay Area's Transportation Partner</span>
   </div>
 </footer>
 
@@ -414,7 +415,7 @@ def quote_form(ev):
     <div>
       <div class="section-label">Get a Quote</div>
       <h2>Planning rides for {e(ev['short'])}? Let's map it out.</h2>
-      <p class="ev-quote-lead">Tell us your dates, how many people, and where they need to go. We send back a plan and a price, usually within 24 hours.</p>
+      <p class="ev-quote-lead">Tell us your dates, how many people, and where they need to go. We send back a plan and a price, usually within 1 hour.</p>
       <ul class="why-list">
         <li>Hotel shuttles, airport runs, and dinner rides in one plan</li>
         <li>Fixed pricing quoted upfront, no surge pricing</li>
@@ -611,22 +612,16 @@ def event_page(ev, all_events):
   <div class="section-inner split">
     <div class="split-photo">
       <img src="/{split_img}" alt="CLS Global Transportation vehicles and driver" loading="lazy" width="1024" height="572">
-      <div class="split-photo-tag"><strong>5,000+</strong><span>events managed</span></div>
     </div>
     <div>
       <div class="section-label">Why CLS</div>
-      <h2>A Bay Area company that has done this since 2011.</h2>
+      <h2>A Bay Area company that knows event days.</h2>
       <ul class="why-list">
         <li>Our own employee drivers, not gig drivers or subcontractors</li>
         <li>Live GPS tracking on every vehicle</li>
         <li>A written run plan before your event</li>
         <li>ADA accessible coaches when you need them</li>
       </ul>
-      <div class="mini-stats">
-        <div><strong>15+</strong><span>years in the Bay Area</span></div>
-        <div><strong>24/7</strong><span>dispatch</span></div>
-        <div><strong>1 to 57</strong><span>riders per vehicle</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -638,7 +633,7 @@ def event_page(ev, all_events):
     <p class="section-sub">You tell us what the week looks like. We plan the rides and run them.</p>
     <div class="steps3">
       <div class="step3"><div class="step3-num">STEP 1</div><h3>Tell us your plans</h3><p>Dates, headcount, hotels, and any dinners or parties. A rough idea is fine to start.</p></div>
-      <div class="step3"><div class="step3-num">STEP 2</div><h3>Get a plan and a price</h3><p>We pick the right vehicles and send a run plan with a fixed price, usually within 24 hours.</p></div>
+      <div class="step3"><div class="step3-num">STEP 2</div><h3>Get a plan and a price</h3><p>We pick the right vehicles and send a run plan with a fixed price, usually within 1 hour.</p></div>
       <div class="step3"><div class="step3-num">STEP 3</div><h3>We run it live</h3><p>On event days, our dispatch team watches every vehicle and is one call away the whole time.</p></div>
     </div>
   </div>
@@ -707,11 +702,6 @@ def index_page(events):
     <div class="hero-cta-row">
       <a href="#events" class="btn-red-lg">See Upcoming Events</a>
       <a href="tel:6504608778" class="btn-ghost-light">Call 650.460.8778</a>
-    </div>
-    <div class="ix-stats">
-      <div><strong>5,000+</strong><span>events managed</span></div>
-      <div><strong>Since 2011</strong><span>in the Bay Area</span></div>
-      <div><strong>24/7</strong><span>dispatch</span></div>
     </div>
   </div>
 </section>
