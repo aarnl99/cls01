@@ -348,7 +348,7 @@ def footer():
     </div>
   </div>
   <div class="footer-bottom">
-    <span>CLS Global Transportation, Inc. All rights reserved.</span>
+    <span>CLS Global Transportation Inc. All rights reserved.</span>
     <span>Bay Area's Transportation Partner Since 2011</span>
   </div>
 </footer>
