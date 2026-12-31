@@ -42,7 +42,20 @@ const SPAM_PATTERNS = [
 const TEXT_FIELDS = ['name', 'first_name', 'last_name', 'role', 'company', 'agency', 'notes', 'message', 'about',
   'office_location', 'occasion', 'pickup', 'dropoff'];
 
+// Dec 31 2026: a scanner (curl) posted fake entries straight to Netlify Forms, skipping the page.
+// Its connection is blocked by IP, and every real form on the site sends one of these hidden labels
+// (event pages send "Event quote: <event name>").
+const BLOCKED_IPS = new Set(['69.181.57.32']);
+const SITE_LABELS = new Set(['Corporate quote', 'Charter quote', 'Contact us', 'Government program request', 'Job application']);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
 function spamReason(data, formName) {
+  if (BLOCKED_IPS.has(String(data.ip || '').trim())) return 'blocked connection';
+  const label = String(data.form_label || '').trim();
+  if (!SITE_LABELS.has(label) && !/^Event quote: \S/.test(label)) return 'not sent from a site form';
+  const hasEmail = EMAIL_RE.test(String(data.email || '').trim());
+  const hasPhone = String(data.phone || '').replace(/\D/g, '').length >= 7;
+  if (!hasEmail && !hasPhone) return 'no email or phone';
   for (const key of TEXT_FIELDS) {
     const v = data[key];
     if (v == null || v === '') continue;
