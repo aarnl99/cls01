@@ -349,7 +349,7 @@ def footer():
     </div>
   </div>
   <div class="footer-bottom">
-    <span>CLS Global Transportation Inc. &middot; Main office: Union City, CA &middot; San Jose office: 1900 Camden Ave, Suite 206, San Jose, CA 95124. All rights reserved.</span>
+    <span>CLS Global Transportation Inc. &middot; Union City, CA. All rights reserved.</span>
     <span>Bay Area's Transportation Partner</span>
   </div>
 </footer>
